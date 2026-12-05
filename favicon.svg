@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#3E2A5C"/>
+  <g transform="rotate(-6 32 34)">
+    <rect x="13" y="9" width="38" height="47" rx="2" fill="#2C1D42" opacity=".45" transform="translate(2 2)"/>
+    <rect x="13" y="9" width="38" height="47" rx="2" fill="#F4EBDD"/>
+    <text x="32" y="33" text-anchor="middle" font-family="Georgia,Cambria,'Times New Roman',serif" font-weight="700" font-size="24" fill="#3E2A5C">N</text>
+    <rect x="17" y="37" width="30" height="2.4" fill="#C8A36A"/>
+    <rect x="17" y="40.6" width="30" height="1.2" fill="#C8A36A"/>
+    <rect x="17" y="45" width="13" height="2.6" rx="1" fill="#6A4C93"/>
+    <rect x="17" y="49.5" width="13" height="2.6" rx="1" fill="#6A4C93"/>
+    <rect x="33" y="45" width="14" height="7" rx="1" fill="#6A4C93"/>
+  </g>
+</svg>

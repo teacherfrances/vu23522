@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VU23522 class paper</title>
+<meta name="description" content="All the VU23522 Read and write simple informational texts activities in one place.">
+<meta name="theme-color" content="#3E2A5C">
+<meta name="apple-mobile-web-app-title" content="VU23522">
+<meta name="application-name" content="VU23522">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+:root{
+  --purple:#6A4C93;--purpleD:#523A73;--plum:#3E2A5C;--plumD:#2C1D42;--lilac:#EFE8F7;
+  --sand:#F4EBDD;--gold:#C8A36A;--goldL:#F2DDB0;--coral:#D9594C;--coralD:#A83A2F;
+  --ok:#1E7A46;--okW:#E6F4EC;--ink:#2B2236;--grey:#5E5768;--hair:#D9CFC0;--paper:#FFFDF7;
+  --mast:"Old English Text MT","Engravers Old English",Cambria,Georgia,serif;
+  --head:Cambria,Georgia,"Times New Roman",serif;
+  --label:"Franklin Gothic Demi","Franklin Gothic Medium","Segoe UI Black","Arial Black","Segoe UI",Carlito,Calibri,system-ui,sans-serif;
+  --body:Calibri,Carlito,"Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;
+  --mono:Consolas,"Lucida Console","DejaVu Sans Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{font-size:24px;-webkit-text-size-adjust:100%}
+html.s1{font-size:30px}html.s2{font-size:36px}
+@media (max-width:700px){html{font-size:28px}html.s1{font-size:34px}html.s2{font-size:42px}}
+body{margin:0;min-height:100vh;font-family:var(--body);color:var(--ink);line-height:1.35;touch-action:manipulation;
+  background:var(--sand);background-image:radial-gradient(rgba(62,42,92,.07) 1px,transparent 1px);background-size:16px 16px;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+h1,h2,h3{margin:0}
+.i{width:1.1em;height:1.1em;flex:none;display:inline-block;vertical-align:-.15em}
+.btn .i{width:1.15em;height:1.15em}
+.box h2 .i{color:var(--purple);width:1.25em;height:1.25em}
+.secthead .n .i{color:var(--goldL)}
+.tab .num .i{width:1rem;height:1rem}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:var(--plum);color:#fff;display:flex;align-items:center;gap:.35rem;
+  padding:.3rem .5rem;padding-top:calc(.3rem + env(safe-area-inset-top,0px));border-bottom:.22rem solid var(--gold)}
+.top .brand{flex:1;min-width:0;font-family:var(--label);font-weight:900;color:var(--goldL);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:.4rem;min-height:2.5rem;min-width:2.5rem;padding:0 .45rem;font-weight:700;font-size:.85rem}
+.wrap{max-width:1000px;margin:0 auto;padding:.7rem .7rem 2rem;overflow-wrap:break-word}
+
+/* front page */
+.paper{background:var(--paper);border:1px solid #e6dcc8;border-radius:.3rem;box-shadow:0 1px 0 #eadfca,0 8px 18px rgba(44,29,66,.2);position:relative}
+.front{padding:.9rem 1rem 1rem}
+.mhrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;border-bottom:4px double var(--plum);padding-bottom:.25rem}
+.ear{border:2px solid var(--plum);border-radius:.2rem;padding:.2rem .35rem;font-size:.8rem;text-align:center;line-height:1.2;color:var(--plum);font-family:var(--label);font-weight:900;max-width:9rem}
+.ear.r{justify-self:end}
+.mh{text-align:center;font-family:var(--mast);font-weight:700;font-size:clamp(1.5rem,6.5vw,2.9rem);color:var(--plum);line-height:1.05}
+.dl{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--plum);padding:.25rem 0;margin-bottom:.6rem;color:var(--grey);font-family:var(--label);font-weight:900}
+.front h1{font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,5.5vw,2.4rem);color:var(--plum);line-height:1.1}
+.front .sub{margin:.3rem 0 .7rem;font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.6rem;padding:.2rem .9rem;border-radius:.6rem;border:0;background:var(--purple);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--plum)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--plum)}
+.btn.ghost{background:#fff;color:var(--plum);border:2px solid var(--hair);box-shadow:none}
+.btn.warn{background:var(--coral);box-shadow:none}
+
+/* two columns: stop press + papers read */
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:.9rem;margin-top:.9rem;align-items:start}
+.box{background:#fff;border:3px double var(--plum);padding:.6rem .7rem}
+.box h2{font-family:var(--label);font-weight:900;color:var(--plum);font-size:.95rem;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--plum);padding-bottom:.25rem;margin-bottom:.35rem}
+.pill{white-space:nowrap;background:var(--plum);color:var(--goldL);border-radius:1rem;padding:0 .5rem;font-family:var(--body);font-size:.8rem;letter-spacing:0;text-transform:none}
+.pill.calm{background:var(--lilac);color:var(--plum)}
+.news{display:flex;align-items:center;gap:.5rem;padding:.4rem .2rem;border-bottom:1px dotted var(--hair);text-decoration:none;min-height:2.5rem}
+.news:last-child{border-bottom:0}
+.news .dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--gold);border:2px solid var(--plum);flex:none}
+.news.read .dot{background:transparent;border-color:var(--hair)}
+.news .t{flex:1;min-width:0;font-family:var(--head);font-weight:700;color:var(--plum)}
+.news.read .t{font-weight:400;color:var(--grey)}
+.news .w{flex:none;font-size:.8rem;color:var(--grey)}
+.empty{color:var(--grey);padding:.3rem .2rem}
+.roll{height:1rem;border-radius:1rem;background:var(--lilac);border:2px solid var(--plum);overflow:hidden;margin:.4rem 0 .3rem}
+.roll i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--purple) 0 .45rem,var(--plum) .45rem .9rem);transition:width .6s}
+.big{font-family:var(--head);font-weight:700;font-size:1.6rem;color:var(--plum);line-height:1}
+.note{color:var(--grey);font-size:.85rem}
+
+/* sections (lesson tabs) */
+.secthead{display:flex;align-items:stretch;margin:1.1rem 0 .5rem}
+.secthead .n{background:var(--plum);color:var(--goldL);font-family:var(--label);font-weight:900;min-width:2.2rem;display:flex;align-items:center;justify-content:center;border-radius:.4rem 0 0 .4rem}
+.secthead .tt{flex:1;background:var(--lilac);border:2px solid var(--plum);border-left:0;border-radius:0 .4rem .4rem 0;padding:.25rem .6rem;font-family:var(--label);font-weight:900;color:var(--plum);text-transform:uppercase;letter-spacing:.05em}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(10.5rem,100%),1fr));gap:.5rem}
+.tab{display:flex;align-items:center;gap:.5rem;text-align:left;background:var(--paper);border:2px solid var(--hair);border-radius:.5rem;padding:.35rem .5rem;min-height:2.9rem;box-shadow:0 3px 0 var(--hair)}
+.tab .num{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--purple);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.tab .nm{display:block;font-family:var(--head);font-weight:700;color:var(--plum);line-height:1.15}
+.tab .ct{display:block;font-size:.8rem;color:var(--grey)}
+.tab[aria-selected="true"]{border-color:var(--plum);background:#fff;box-shadow:0 3px 0 var(--plum),inset 0 .35rem 0 var(--gold)}
+.tab.soon{border-style:dashed;box-shadow:none;cursor:default;opacity:.7}
+.tab.soon .num{background:var(--hair);color:var(--plum)}
+.tab.alldone .num{background:var(--plum);color:var(--goldL)}
+
+/* section page */
+.pane{margin-top:.8rem;padding:.8rem .9rem 1rem}
+.kick{font-family:var(--label);font-weight:900;color:var(--purple);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.pane h2{font-family:var(--head);font-weight:700;color:var(--plum);font-size:1.45rem;margin:.1rem 0 .1rem}
+.lede{color:var(--grey);margin:0 0 .7rem}
+.grid{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media (min-width:760px){html:not(.s2) .grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;align-items:stretch;text-decoration:none;background:#fff;border:1px solid var(--hair);border-radius:.3rem;box-shadow:0 6px 12px rgba(44,29,66,.18);position:relative;min-height:4.2rem;transition:transform .12s}
+.card:nth-child(odd){transform:rotate(-.4deg)}.card:nth-child(even){transform:rotate(.35deg)}
+.card:hover{transform:translateY(-3px)}
+.card .ic{flex:none;width:2.6rem;display:flex;align-items:center;justify-content:center;background:var(--lilac);border-right:3px double var(--plum);color:var(--plum)}
+.card .ic .i{width:1.5rem;height:1.5rem}
+.card .bd{flex:1;min-width:0;padding:.45rem .6rem .5rem}
+.card .ty{font-family:var(--label);font-weight:900;color:var(--purple);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.card .ti{display:block;font-family:var(--head);font-weight:700;color:var(--plum);font-size:1.1rem;line-height:1.2;margin:.05rem 0}
+.card .de{display:block;color:var(--grey);font-size:.85rem}
+.card .new{position:absolute;top:-.55rem;right:.6rem;background:var(--plum);color:var(--goldL);font-weight:900;font-size:.8rem;padding:.05rem .45rem;border-radius:.3rem;letter-spacing:.06em}
+.card .tick{position:absolute;right:.5rem;bottom:.4rem;border:.15rem solid var(--purple);color:var(--purple);font-family:var(--label);font-weight:900;font-size:.8rem;letter-spacing:.08em;padding:0 .35rem;border-radius:.25rem;transform:rotate(-8deg);background:rgba(255,255,255,.85)}
+.card.t-game .ic,.card.t-jeopardy .ic,.card.t-write .ic{background:var(--goldL)}.card.t-revision .ic,.card.t-quiz .ic,.card.t-speak .ic{background:var(--sand)}
+.soonbox{border:2px dashed var(--hair);border-radius:.5rem;padding:.8rem;text-align:center;color:var(--grey)}
+
+/* bottom notes */
+.foot{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.savenote{display:flex;gap:.5rem;align-items:center;color:var(--grey);font-size:.85rem}
+.savenote b{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--plum);color:#fff;padding:.5rem .9rem;border-radius:.6rem;font-weight:700;z-index:60;transition:transform .3s;max-width:90vw;visibility:hidden;text-align:center}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.ear{display:none}.mhrow{grid-template-columns:1fr}}
+@media (max-width:600px){.top .brand{font-size:.75rem}.top button{font-size:.75rem;min-width:2.3rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.card:hover{transform:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">The North Shore News · VU23522</div>
+  <button id="smaller" aria-label="Smaller text">A-</button>
+  <button id="bigger" aria-label="Bigger text">A+</button>
+</div>
+<div class="wrap">
+  <div class="paper front">
+    <div class="mhrow"><div class="ear">VU23522<br>Term 1 2027</div><div class="mh">The North Shore News</div><div class="ear r">Class<br>edition</div></div>
+    <div class="dl"><span id="today">Today</span><span>Read all about it</span><span>EAL Level 2</span></div>
+    <h1>Your class paper</h1>
+    <p class="sub">Read and write simple informational texts. Tap a lesson. Then tap an activity.</p>
+    <div class="actions">
+      <button class="btn" id="lucky"><span data-ico="dice"></span>Surprise me</button>
+      <button class="btn ghost" id="check"><span data-ico="refresh"></span>Look for new activities</button>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="box"><h2><span data-ico="megaphone"></span>Stop press <span class="pill" id="unread">0 new</span></h2><div id="stop"></div></div>
+    <div class="box"><h2><span data-ico="paper"></span>Papers read</h2>
+      <div><span class="big" id="readN">0</span> <span id="readOf">of 0 activities</span></div>
+      <div class="roll" aria-hidden="true"><i id="rollbar"></i></div>
+      <div class="note" id="readMsg">Open an activity to get a tick.</div>
+    </div>
+  </div>
+
+  <div class="secthead"><span class="n"><span data-ico="lines"></span></span><span class="tt">The lessons</span></div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="paper pane" id="pane"></div>
+
+  <div class="foot">
+    <div class="savenote" id="saveNote"><b>i</b><span>Your ticks save on this device. Use the same phone or computer next time.</span></div>
+    <button class="btn ghost" id="reset">Clear my ticks</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="seed" type="application/json">
+{"updated":"2026-12-06","items":[]}
+</script>
+<script id="seedSettings" type="application/json">
+{"prefix":"vu23522","hide":[],"titles":{},"types":{},
+ "lessonNames":{"1":"What's on?","2":"Get the gist","3":"My neck of the woods","4":"Back in the day","5":"Pitch in","6":"Have a day out","7":"The more the merrier","8":"Tell me more","9":"That's a wrap"}}
+</script>
+<script>
+(function(){
+"use strict";
+
+/* ---------- settings ---------- */
+var OWNER = (location.hostname.match(/^([^.]+)\.github\.io$/i) || [0, "teacherfrances"])[1].toLowerCase();
+var HOME_REPO = (location.pathname.split("/")[1] || "vu23522").toLowerCase();
+var KEY = "vu23522-home-v1";
+var LIVE_KEY = "vu23522-home-live-v1";
+var NEW_DAYS = 14;
+var LIVE_EVERY = 10 * 60 * 1000;
+
+var TYPES = {
+  deck:     {label:"Lesson slides",     ic:"deck", desc:"Look back at the lesson."},
+  game:     {label:"Story game",        ic:"game", desc:"Play the story. Use your reading skills."},
+  revision: {label:"Revision",          ic:"revision",           desc:"Check what you know."},
+  jeopardy: {label:"Double Jeopardy",   ic:"jeopardy",         desc:"A team quiz game."},
+  escape:   {label:"Escape room",       ic:"escape",         desc:"Solve the clues to get out."},
+  phone:    {label:"Phone game",        ic:"phone",         desc:"Look inside the phone."},
+  write:    {label:"Writing practice",  ic:"write",   desc:"Plan, write and check."},
+  quiz:     {label:"Quiz",              ic:"quiz",          desc:"Answer the questions."},
+  speak:    {label:"Speaking practice", ic:"speak",         desc:"Listen and say it."},
+  other:    {label:"Activity",          ic:"other",          desc:"Practise your English."}
+};
+var ORDER = ["deck","game","revision","jeopardy","escape","phone","write","quiz","speak","other"];
+
+
+/* ---------- icons: drawn in the page colours (no emoji) ---------- */
+var P='<svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+var ICONS={
+  dice:P+'<rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+  refresh:P+'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20.5V16h-4.5"/></svg>',
+  megaphone:P+'<path d="M3.5 10v4a1 1 0 0 0 1 1h2.5l8 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M7 15l1.3 4.5"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5"/></svg>',
+  paper:P+'<path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-4 0"/><path d="M7 8.5h7M7 12h3M7 15.5h3"/><rect x="11.5" y="11.5" width="2.5" height="4.5"/></svg>',
+  lines:P+'<path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>',
+  star:P+'<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></svg>',
+  deck:P+'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/><path d="M7 8h6M7 11.5h9"/></svg>',
+  game:P+'<path d="M5 4h11l3 3v13H5z"/><path d="M16 4v3h3"/><path d="M8 10h8M8 13.5h8M8 17h5"/></svg>',
+  revision:P+'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></svg>',
+  jeopardy:P+'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4M16 5.5h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4"/></svg>',
+  escape:P+'<rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>',
+  phone:P+'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>',
+  write:P+'<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></svg>',
+  quiz:P+'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2-2.4 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+  speak:P+'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></svg>',
+  other:P+'<path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.9z"/></svg>'
+};
+function ico(n){ return ICONS[n] || ICONS.other; }
+
+/* ---------- storage ---------- */
+var storeOK = (function(){ try { localStorage.setItem("_t","1"); localStorage.removeItem("_t"); return true; } catch(e){ return false; } })();
+function load(k, d){ if(!storeOK) return d; try { var v = JSON.parse(localStorage.getItem(k)); return v || d; } catch(e){ return d; } }
+function save(k, v){ if(!storeOK) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+var state = load(KEY, {seen:{}, tab:null, size:0});
+if(!state.seen) state.seen = {};
+var settings = readJSON("seedSettings");
+var base = readJSON("seed").items || [];
+var extra = load(LIVE_KEY, {t:0, items:[]}).items || [];
+var items = [], names = {}, armReset = false, lastTap = 0;
+
+function readJSON(id){ try { return JSON.parse(document.getElementById(id).textContent); } catch(e){ return {}; } }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+/* ---------- repo name rules (same as the update script) ---------- */
+function kindOf(name){
+  var n = name.toLowerCase();
+  var rules = [["deck",["deck","slides"]],["jeopardy",["jeopardy","board"]],["escape",["escape"]],["phone",["phone"]],
+    ["quiz",["quiz"]],["speak",["record","sayit","pronun","speak"]],["write",["write","writing","draft"]],
+    ["game",["game","newsroom","paperround","round","mystery","capsule","curator","market","story"]],["revision",["revision","revise","review"]]];
+  for(var i=0;i<rules.length;i++){ for(var j=0;j<rules[i][1].length;j++){ if(n.indexOf(rules[i][1][j])>-1) return rules[i][0]; } }
+  return "other";
+}
+function lessonOf(name){ var m = name.match(/lesson[_\- ]?(\d+)/i); return m ? +m[1] : 0; }
+
+/* ---------- build the list ---------- */
+function merge(){
+  var hide = {}, byRepo = {}, out = [];
+  (settings.hide || []).forEach(function(h){ hide[h.toLowerCase()] = 1; });
+  base.concat(extra).forEach(function(it){
+    if(!it || !it.repo) return;
+    var k = it.repo.toLowerCase();
+    if(hide[k] || byRepo[k] || k === HOME_REPO) return;
+    var c = {}; for(var p in it) c[p] = it[p];
+    if(settings.types && settings.types[it.repo]) c.type = settings.types[it.repo];
+    if(!TYPES[c.type]) c.type = "other";
+    if(settings.titles && settings.titles[it.repo]) c.title = settings.titles[it.repo];
+    byRepo[k] = 1; out.push(c);
+  });
+  out.sort(function(a,b){
+    return ((a.lesson||999)-(b.lesson||999)) || (ORDER.indexOf(a.type)-ORDER.indexOf(b.type)) || (a.repo.toLowerCase()<b.repo.toLowerCase()?-1:1);
+  });
+  items = out;
+  names = settings.lessonNames || {};
+}
+
+/* "The Newsroom: VU23522 Lesson 1 What's on?" shows as "The Newsroom" */
+function nameFor(it){
+  var t = String(it.title || it.repo).trim(), ln = (names[it.lesson] || "").toLowerCase();
+  var c = t.indexOf(":");
+  if(c > 0 && /vu ?2352|lesson|revision/i.test(t.slice(c + 1)) && !/^(lesson|vu)/i.test(t)) t = t.slice(0, c).trim();
+  else if(c > 0 && /^vu ?2352|^lesson \d+/i.test(t)) t = t.slice(c + 1).trim();
+  t = t.replace(/\bVU ?23522\b/ig, "").replace(/\s{2,}/g, " ").trim();
+  if(ln && t.toLowerCase() === ln) t = TYPES[it.type].label;
+  if(!t || /^vu23522/i.test(t)) t = TYPES[it.type].label;
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+function daysAgo(d){
+  if(!d) return 999;
+  var then = new Date(d + "T00:00:00"), now = new Date(); now.setHours(0,0,0,0);
+  return Math.round((now - then) / 864e5);
+}
+function isNew(it){ var d = daysAgo(it.created); return d >= 0 && d <= NEW_DAYS; }
+function whenText(d){ var n = daysAgo(d); return n<=0 ? "Today" : n===1 ? "Yesterday" : n + " days ago"; }
+
+/* ---------- render ---------- */
+function groups(){
+  var g = {};
+  items.forEach(function(it){ var k = String(it.lesson||0); (g[k] = g[k] || []).push(it); });
+  return g;
+}
+function lessonKeys(g){
+  var ks = {}, k;
+  for(k in names) ks[k] = 1;
+  for(k in g) ks[k] = 1;
+  return Object.keys(ks).sort(function(a,b){ return (+a||999)-(+b||999); });
+}
+
+function render(){
+  merge();
+  renderStop();
+  renderRead();
+  renderTabs();
+}
+
+function renderStop(){
+  var fresh = items.filter(isNew).sort(function(a,b){ return (a.created < b.created) ? 1 : (a.created > b.created ? -1 : 0); });
+  var unread = fresh.filter(function(it){ return !state.seen[it.repo]; }).length;
+  $("unread").textContent = unread + " new";
+  $("unread").className = "pill" + (unread ? "" : " calm");
+  if(!fresh.length){ $("stop").innerHTML = '<div class="empty">No new activities this fortnight. Check again soon.</div>'; return; }
+  $("stop").innerHTML = fresh.slice(0, 6).map(function(it){
+    var rd = state.seen[it.repo];
+    return '<a class="news'+(rd?" read":"")+'" href="'+esc(it.url)+'" data-repo="'+esc(it.repo)+'"><span class="dot"></span><span class="t">'+esc(nameFor(it))+
+      (it.lesson ? ' <span class="note">· Lesson '+it.lesson+'</span>' : '')+'</span><span class="w">'+whenText(it.created)+'</span></a>';
+  }).join("");
+}
+
+function renderRead(){
+  var done = items.filter(function(it){ return state.seen[it.repo]; }).length, n = items.length;
+  $("readN").textContent = done;
+  $("readOf").textContent = "of " + n + " activities";
+  $("rollbar").style.width = (n ? Math.round(done / n * 100) : 0) + "%";
+  $("readMsg").textContent = !n ? "Activities arrive here as your teacher publishes them." :
+    done === n ? "You read every paper. Great work!" : (done ? "Keep reading. " + (n - done) + " to go." : "Open an activity to get a tick.");
+}
+
+function renderTabs(){
+  var g = groups(), keys = lessonKeys(g), sel = state.tab;
+  if(sel === null || keys.indexOf(String(sel)) < 0 || !g[sel]){
+    sel = null;
+    for(var i = keys.length - 1; i >= 0; i--){ if(g[keys[i]] && keys[i] !== "0"){ sel = keys[i]; break; } }
+    if(sel === null) sel = g["0"] ? "0" : (keys[0] || "1");
+  }
+  $("tabs").innerHTML = keys.map(function(k){
+    var list = g[k] || [], seen = list.filter(function(it){ return state.seen[it.repo]; }).length;
+    var nm = k === "0" ? "Extra practice" : (names[k] || "Lesson " + k);
+    var ct = list.length ? (seen + " of " + list.length + " read") : "Coming soon";
+    var cls = "tab" + (list.length ? "" : " soon") + (list.length && seen === list.length ? " alldone" : "");
+    return '<button class="'+cls+'" role="tab" aria-selected="'+(String(k)===String(sel))+'" data-tab="'+k+'"'+(list.length?"":' disabled aria-disabled="true"')+'>'+
+      '<span class="num">'+(k === "0" ? ico("star") : k)+'</span><span><span class="nm">'+esc(nm)+'</span><span class="ct">'+ct+'</span></span></button>';
+  }).join("");
+  renderPane(g[sel] || [], sel);
+}
+
+function renderPane(list, k){
+  var nm = k === "0" ? "Extra practice" : (names[k] || "Lesson " + k);
+  var h = '<div class="kick">'+(k === "0" ? "Any time" : "Lesson " + k)+'</div><h2>'+esc(nm)+'</h2>';
+  if(!list.length){
+    $("pane").innerHTML = h + '<div class="soonbox">The activities for this lesson are coming soon.</div>';
+    return;
+  }
+  h += '<p class="lede">'+list.length+' '+(list.length === 1 ? "activity" : "activities")+'. Tap one to open it.</p><div class="grid">';
+  list.forEach(function(it){
+    var info = TYPES[it.type], rd = state.seen[it.repo];
+    h += '<a class="card t-'+it.type+'" href="'+esc(it.url)+'" data-repo="'+esc(it.repo)+'">'+(isNew(it) && !rd ? '<span class="new">NEW</span>' : '')+
+      '<span class="ic">'+ico(info.ic)+'</span><span class="bd"><span class="ty">'+info.label+'</span><span class="ti">'+esc(nameFor(it))+'</span><span class="de">'+info.desc+'</span></span>'+
+      (rd ? '<span class="tick">READ</span>' : '')+'</a>';
+  });
+  $("pane").innerHTML = h + '</div>';
+}
+
+/* ---------- actions ---------- */
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove("on"); }, 2600); }
+function applySize(){ var d = document.documentElement; d.classList.remove("s1","s2"); if(state.size) d.classList.add("s" + state.size); }
+
+document.addEventListener("dblclick", function(e){ e.preventDefault(); }, {passive:false});
+document.addEventListener("click", function(e){
+  var a = e.target.closest("a[data-repo]");
+  if(a){ state.seen[a.getAttribute("data-repo")] = 1; save(KEY, state); return; }
+  var t = e.target.closest("[data-tab]");
+  if(t && !t.disabled){
+    if(Date.now() - lastTap < 300) return; lastTap = Date.now();
+    state.tab = t.getAttribute("data-tab"); save(KEY, state); renderTabs();
+    $("pane").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"});
+  }
+});
+$("smaller").onclick = function(){ if(state.size > 0){ state.size--; applySize(); save(KEY, state); } };
+$("bigger").onclick = function(){ if(state.size < 2){ state.size++; applySize(); save(KEY, state); } };
+$("lucky").onclick = function(){
+  if(!items.length){ toast("There are no activities yet."); return; }
+  var left = items.filter(function(it){ return !state.seen[it.repo]; });
+  var pool = left.length ? left : items, it = pool[Math.floor(Math.random() * pool.length)];
+  state.seen[it.repo] = 1; save(KEY, state);
+  toast("Opening: " + nameFor(it));
+  setTimeout(function(){ location.href = it.url; }, 700);
+};
+$("check").onclick = function(){ toast("Looking for new activities..."); liveCheck(true); };
+$("reset").onclick = function(){
+  if(!armReset){ armReset = true; this.textContent = "Tap again to clear all ticks"; this.classList.add("warn"); return; }
+  armReset = false; this.textContent = "Clear my ticks"; this.classList.remove("warn");
+  state.seen = {}; save(KEY, state); render(); toast("All ticks cleared.");
+};
+$("today").textContent = new Date().toLocaleDateString("en-AU", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+
+/* ---------- keep the list up to date ---------- */
+function getJSON(url){ return fetch(url, {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+
+/* 1. the list the GitHub Action saves (every 15 minutes) */
+function refresh(){
+  Promise.all([
+    getJSON("settings.json").then(function(s){ if(s && typeof s === "object") settings = s; }).catch(function(){}),
+    getJSON("activities.json").then(function(d){ if(d && d.items) base = d.items; }).catch(function(){})
+  ]).then(function(){ render(); liveCheck(false); });
+}
+
+/* 2. ask GitHub directly for brand-new repos (every 10 minutes per device, or when the button is tapped) */
+function liveCheck(force){
+  var cache = load(LIVE_KEY, {t:0, items:[]});
+  if(!force && Date.now() - (cache.t||0) < LIVE_EVERY) return;
+  var prefix = (settings.prefix || "vu23522").toLowerCase();
+  var url = "https://api.github.com/search/repositories?per_page=100&sort=updated&q=" + encodeURIComponent(prefix + " in:name user:" + OWNER);
+  var before = items.length;
+  fetch(url, {headers:{"Accept":"application/vnd.github+json"}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      var known = {};
+      base.forEach(function(it){ known[it.repo.toLowerCase()] = 1; });
+      var found = (d.items || []).filter(function(r){
+        var n = r.name.toLowerCase();
+        return n.indexOf(prefix) === 0 && n !== HOME_REPO && r.has_pages && !r.private && !r.archived && !known[n];
+      });
+      return Promise.all(found.map(function(r){
+        var it = {repo:r.name, url:"https://" + OWNER + ".github.io/" + r.name + "/", lesson:lessonOf(r.name), type:kindOf(r.name), title:r.name, created:(r.created_at||"").slice(0,10)};
+        return fetch(it.url).then(function(p){ if(!p.ok) throw new Error(p.status); return p.text(); }).then(function(h){
+          var m = h.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+          if(m && m[1].trim()) it.title = new DOMParser().parseFromString(m[1].replace(/\s+/g," ").trim(), "text/html").documentElement.textContent;
+          return it;
+        }).catch(function(){ return null; });
+      }));
+    })
+    .then(function(list){
+      extra = (list || []).filter(Boolean);
+      save(LIVE_KEY, {t:Date.now(), items:extra});
+      render();
+      if(force) toast(items.length > before ? "New activities added!" : "Everything is up to date.");
+    })
+    .catch(function(){
+      save(LIVE_KEY, {t:Date.now(), items:extra});
+      if(force) toast("Could not check right now. Try again in a minute.");
+    });
+}
+
+Array.prototype.forEach.call(document.querySelectorAll("[data-ico]"), function(el){ el.outerHTML = ico(el.getAttribute("data-ico")); });
+if(!storeOK){
+  $("saveNote").innerHTML = '<b style="background:var(--coral)">!</b><span>This browser cannot save your ticks. The links still work.</span>';
+}
+applySize();
+render();
+refresh();
+})();
+</script>
+</body>
+</html>
